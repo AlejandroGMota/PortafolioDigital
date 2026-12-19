@@ -1,4 +1,4 @@
-# Portfolio Digital - Enrique Alejandro García Mota
+# Portfolio Digital - Enrique Alejandro Garcia Mota
 
 Portafolio web profesional enfocado en tecnologías de desarrollo full stack, arquitectura de microservicios y DevOps.
 
@@ -72,6 +72,22 @@ El sitio está configurado para deployment en GitHub Pages:
 - **Branch de deployment**: `main`
 - **Directorio**: `/docs`
 
+## CV descargable
+
+El texto del CV y el de las secciones de Experiencia y Stack sale de un solo archivo: `src/data/cv.js` (es y en). Si cambias algo ahí, cambia en el sitio y en el CV.
+
+- **En línea**: `/cv/` (español) y `/cv/?lang=en` (inglés). Se imprime en una hoja carta con el botón Imprimir.
+- **PDF**: `public/cv/CV-Enrique-Garcia-es.pdf` y `public/cv/CV-Enrique-Garcia-en.pdf`. Los botones «Descargar CV» del inicio y del menú apuntan a ellos.
+
+Para volver a generar los PDF después de editar `src/data/cv.js`:
+
+```bash
+brew install weasyprint   # una sola vez, en Mac (o: pip3 install weasyprint)
+npm run cv:pdf
+```
+
+El comando escribe el HTML de cada idioma en `.cv-tmp/`, lo convierte a PDF con WeasyPrint y borra la carpeta. Imprime cuántas páginas salió cada PDF; la meta es una.
+
 ## Secciones del Portafolio
 
 1. **Hero Section**: Presentación profesional con título, descripción y CTA
@@ -101,4 +117,4 @@ Este proyecto es de código abierto y está disponible bajo la licencia MIT.
 
 ---
 
-**Desarrollado por Enrique Alejandro García Mota** | Full Stack Developer | Ingeniero en Entornos Virtuales y Negocios Digitales
+**Desarrollado por Enrique Alejandro Garcia Mota** | Full Stack Developer | Ingeniero en Entornos Virtuales y Negocios Digitales

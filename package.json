@@ -7,7 +7,8 @@
     "dev": "vite",
     "build": "vite build",
     "lint": "eslint .",
-    "preview": "vite preview"
+    "preview": "vite preview",
+    "cv:pdf": "node scripts/cv-html.mjs .cv-tmp && python3 scripts/cv-pdf.py .cv-tmp && rm -r .cv-tmp"
   },
   "dependencies": {
     "react": "^19.2.0",

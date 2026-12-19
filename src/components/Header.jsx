@@ -43,9 +43,15 @@ export default function Header() {
         <ul className={`navbar${menuOpen ? ' active' : ''}`}>
           {navItems.map((item) => (
             <li key={item.href}>
-              <a href={item.href} onClick={(e) => handleNavClick(e, item.href)}>
-                {item.label}
-              </a>
+              {item.descarga ? (
+                <a href={item.href} download onClick={() => setMenuOpen(false)}>
+                  {item.label}
+                </a>
+              ) : (
+                <a href={item.href} onClick={(e) => handleNavClick(e, item.href)}>
+                  {item.label}
+                </a>
+              )}
             </li>
           ))}
         </ul>

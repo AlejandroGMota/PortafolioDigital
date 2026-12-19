@@ -268,6 +268,29 @@ nav {
     transform: translateY(0);
 }
 
+.hero-acciones {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--spacing-sm);
+}
+
+.hero-btn-sec {
+    background: transparent;
+    border: 2px solid var(--accent-purple);
+    box-shadow: none;
+    text-decoration: none;
+}
+
+.hero-cv-links {
+    font-size: 0.9rem;
+    color: var(--text-muted);
+    margin-bottom: var(--spacing-md);
+}
+
+.hero-cv-links a {
+    color: var(--text-secondary, inherit);
+}
+
 @keyframes fadeInUp {
     from {
         opacity: 0;
