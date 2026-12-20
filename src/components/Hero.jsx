@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { useAge } from '../hooks/useAge'
 import { profile } from '../data/profile'
+import { rutaPdf } from '../data/cv'
 
 export default function Hero() {
   const [showDescription, setShowDescription] = useState(false)
@@ -20,9 +21,17 @@ export default function Hero() {
           <p className="hero-age">
             <span>{age}</span> años | {profile.degree}
           </p>
-          <button className="hero-btn" onClick={handleToggle}>
-            {showDescription ? 'Ocultar' : '¿Quién soy?'}
-          </button>
+          <div className="hero-acciones">
+            <button className="hero-btn" onClick={handleToggle}>
+              {showDescription ? 'Ocultar' : '¿Quién soy?'}
+            </button>
+            <a className="hero-btn hero-btn-sec" href={rutaPdf('es')} download>
+              Descargar CV
+            </a>
+          </div>
+          <p className="hero-cv-links">
+            <a href="/cv/">Ver CV en línea</a> · <a href={rutaPdf('en')} download lang="en">English version (PDF)</a>
+          </p>
           {showDescription && (
             <p
               className="hero-description"

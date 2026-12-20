@@ -1,28 +1,20 @@
-export const experienceData = [
-  {
-    company: 'Xeleva Group',
-    role: 'Full Stack Developer',
-    description: (
-      <>
-        Desarrollo de sistemas backend escalables con <strong>Go</strong> y <strong>Node.js</strong>,
-        implementación de arquitecturas de <strong>microservicios</strong>, y gestión de infraestructura
-        con <strong>Docker</strong> y <strong>Kubernetes</strong>. Configuración de pipelines de CI/CD
-        con <strong>GitHub Actions</strong> y monitoreo con <strong>Prometheus</strong>.
-      </>
-    ),
-    tags: ['Go', 'Node.js', 'Docker', 'Kubernetes', 'MongoDB'],
-  },
-  {
-    company: 'Celinki',
-    role: 'Emprendedor — 3 años',
-    description: (
-      <>
-        Fundé y opero un negocio de venta y reparación de accesorios para celulares.
-        Responsable de <strong>marketing</strong>, operaciones y finanzas.
-        Me dio perspectiva real sobre lo que significa construir algo que funcione —
-        no solo técnicamente, sino <strong>comercialmente</strong>.
-      </>
-    ),
-    tags: ['E-commerce', 'Marketing Digital', 'Operaciones', 'Análisis Financiero'],
-  },
-]
+import { experiencia, frasesSitio } from './cv.js'
+
+const Segmentos = ({ partes }) =>
+  partes.map((p, i) => (typeof p === 'string' ? p : <strong key={i}>{p.b}</strong>))
+
+export const experienceData = experiencia.map((exp) => ({
+  company: exp.company,
+  role: exp.role.es,
+  description: (
+    <>
+      {frasesSitio(exp, 'es').map((frase, i) => (
+        <span key={i}>
+          {i > 0 && ' '}
+          <Segmentos partes={frase} />
+        </span>
+      ))}
+    </>
+  ),
+  tags: exp.tags,
+}))
