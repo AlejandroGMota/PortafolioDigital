@@ -14,10 +14,14 @@
 
     --text-primary: #ffffff;
     --text-secondary: #a0a0a0;
-    --text-muted: #666666;
+    --text-muted: #8e8e93;
 
     --accent-purple: #5e5ce6;
     --accent-blue: #0071e3;
+    /* Text-safe accents: 4.5:1 or more on the dark backgrounds */
+    --accent-purple-text: #7d7bff;
+    --accent-blue-text: #3b9bff;
+
     --accent-gradient: linear-gradient(135deg, var(--accent-purple), var(--accent-blue));
 
     --border-color: #2a2a2a;
@@ -83,7 +87,7 @@ a {
 }
 
 strong {
-    color: var(--accent-purple);
+    color: var(--accent-purple-text);
     font-weight: 600;
 }
 
@@ -200,7 +204,7 @@ nav {
     font-weight: 600;
     text-transform: uppercase;
     letter-spacing: 1.5px;
-    color: var(--accent-purple);
+    color: var(--accent-purple-text);
     margin-bottom: var(--spacing-md);
     opacity: 0;
     animation: fadeInUp 0.8s ease forwards;
@@ -535,7 +539,7 @@ section.visible {
     display: inline-block;
     font-size: 1.1rem;
     font-weight: 600;
-    color: var(--accent-blue);
+    color: var(--accent-blue-text);
     padding: 6px 16px;
     background: rgba(0, 113, 227, 0.15);
     border-radius: 20px;
@@ -781,7 +785,7 @@ section.visible {
 }
 
 .contacto:hover a {
-    color: var(--accent-blue);
+    color: var(--accent-blue-text);
 }
 
 .contact-grid{
@@ -821,12 +825,16 @@ font-size: clamp(1rem, 4vw, 2.5rem);}
         padding: var(--spacing-lg);
         gap: var(--spacing-md);
         transform: translateX(-100%);
-        transition: transform var(--transition-normal);
+        /* Hidden links must not take keyboard focus while the menu is closed */
+        visibility: hidden;
+        transition: transform var(--transition-normal), visibility 0s linear var(--transition-normal);
         border-bottom: 1px solid var(--border-color);
     }
 
     .navbar.active {
         transform: translateX(0);
+        visibility: visible;
+        transition: transform var(--transition-normal), visibility 0s;
     }
 
     .menu-icon {
@@ -972,4 +980,35 @@ body {
 
 body.loaded {
     opacity: 1;
+}
+
+/* ===== Accessibility ===== */
+a:focus-visible,
+button:focus-visible {
+    outline: 2px solid var(--accent-blue-text);
+    outline-offset: 3px;
+    border-radius: 4px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
+
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
+}
+
+/* Slow devices (App.jsx adds .reduce-motion when the CPU has under 4 cores) */
+.reduce-motion *,
+.reduce-motion *::before,
+.reduce-motion *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
 }
